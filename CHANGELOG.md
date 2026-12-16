@@ -15,11 +15,11 @@ notes of a [release](https://github.com/ericgur/eVNC-Releases/releases) list all
 - TigerVNC's default (anonymous TLS, which Windows does not offer, and the VNC password) still signs in with the
   VNC password, unencrypted as before. A server that offers only anonymous TLS gets a message that says how to give
   it a certificate. X509Plain sends the computer's account name and password, inside TLS only.
-- evnc-probe prints the VeNCrypt subtypes, the TLS version and cipher, and the certificate's fingerprint.
 - Text that applies to any server now says "remote computer" instead of "Mac" (system keys, the clipboard,
   the computer dialogs, "The remote computer closed the connection"). Mac-only features still say Mac.
 - Preferences: the Ctrl/Windows/Alt mappings moved to their own "Modifier keys (Mac only)" section, since other
   servers always get a PC keyboard.
+- After an automatic reconnect, the status bar says "Connected to ..." instead of "Reconnecting: Connected to ...".
 
 ## 1.3.0 - 2026-12-16
 

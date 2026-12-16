@@ -3,6 +3,24 @@
 What each version of eVNC brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/eVNC-Releases/releases) list all versions since the previous release.
 
+## 1.4.0 - 2026-12-16
+
+- **Encrypted sessions with standard VNC servers (VeNCrypt with TLS)**: a server with a certificate that offers
+  X509Vnc, X509Plain or X509None (TigerVNC with `-X509Cert`, `-X509Key` and `-SecurityTypes X509Vnc`; QEMU and
+  x11vnc with TLS) gets TLS 1.3 or 1.2 through Windows' own TLS (SChannel). The status bar says "Encrypted (TLS
+  1.3)" instead of "Not encrypted".
+- **The server's certificate is checked like a Mac's identity key**: one that Windows trusts passes; any other is
+  remembered on first use, and a different one later stops the sign-in before the password is sent, with a dialog
+  that offers to trust the new certificate.
+- TigerVNC's default (anonymous TLS, which Windows does not offer, and the VNC password) still signs in with the
+  VNC password, unencrypted as before. A server that offers only anonymous TLS gets a message that says how to give
+  it a certificate. X509Plain sends the computer's account name and password, inside TLS only.
+- evnc-probe prints the VeNCrypt subtypes, the TLS version and cipher, and the certificate's fingerprint.
+- Text that applies to any server now says "remote computer" instead of "Mac" (system keys, the clipboard,
+  the computer dialogs, "The remote computer closed the connection"). Mac-only features still say Mac.
+- Preferences: the Ctrl/Windows/Alt mappings moved to their own "Modifier keys (Mac only)" section, since other
+  servers always get a PC keyboard.
+
 ## 1.3.0 - 2026-12-16
 
 - **Standard VNC servers push their updates** (continuous updates, with the fences they need): TigerVNC sends each

@@ -51,7 +51,9 @@ comes from. eVNC speaks Apple's own **RFB 003.889** dialect, as Apple's Screen S
   off per computer. **Two virtual displays** (per computer, or View → Two Displays) put the Mac's second display
   in a second window, for example on another monitor; each display follows its own window's size.
 - **Standard VNC servers** too (TightVNC, TigerVNC, UltraVNC, RealVNC, x11vnc, QEMU and others): RFB 3.3, 3.7
-  and 3.8, VNC password or no sign-in (leave the account name empty), Tight with JPEG (View → Adaptive Quality)
+  and 3.8, VNC password or no sign-in (leave the account name empty), **encrypted with TLS** where the server
+  has a certificate (VeNCrypt X509Vnc, X509Plain or X509None; the certificate is checked like a Mac's identity
+  key), Tight with JPEG (View → Adaptive Quality)
   or lossless (Full Quality), ZRLE, zlib, Hextile, CopyRect and Raw, the server's cursor as the native Windows
   cursor, Latin-1 clipboard text, and a PC keyboard (Ctrl, Alt and Win send Control, Alt and Super). Servers
   that can push their updates without a request each (TigerVNC) do so, Scale to fit resizes the remote desktop to

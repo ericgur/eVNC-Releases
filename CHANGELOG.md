@@ -3,6 +3,18 @@
 What each version of eVNC brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/eVNC-Releases/releases) list all versions since the previous release.
 
+## 1.3.0 - 2026-12-16
+
+- **Standard VNC servers push their updates** (continuous updates, with the fences they need): TigerVNC sends each
+  change as it happens, as a Mac does, instead of waiting for eVNC to ask for the next one. That saves a network
+  round trip per update, which shows most off the LAN. Servers without them are asked for each update, as before.
+- **Scale to fit resizes the remote desktop** to the window on servers that can (ExtendedDesktopSize: TigerVNC's
+  Xvnc, x11vnc with Xvfb, QEMU, wayvnc), so the picture stays sharp at 1:1. A server that refuses is scaled by the
+  graphics card as before, and eVNC stops asking. A desktop with several screens is never resized.
+- **View → Display for standard servers with several screens**: show one screen, or all of them. The choice is
+  remembered per computer.
+- `tools/fakevnc/fakevnc.py` sends fences and continuous updates, reports its screen and resizes on request.
+
 ## 1.2.1 - 2026-12-14
 
 - **Releases move to [eVNC-Releases](https://github.com/ericgur/eVNC-Releases/releases)**, a public repository with

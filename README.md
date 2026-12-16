@@ -53,17 +53,21 @@ comes from. eVNC speaks Apple's own **RFB 003.889** dialect, as Apple's Screen S
 - **Standard VNC servers** too (TightVNC, TigerVNC, UltraVNC, RealVNC, x11vnc, QEMU and others): RFB 3.3, 3.7
   and 3.8, VNC password or no sign-in (leave the account name empty), Tight with JPEG (View → Adaptive Quality)
   or lossless (Full Quality), ZRLE, zlib, Hextile, CopyRect and Raw, the server's cursor as the native Windows
-  cursor, Latin-1 clipboard text, and a PC keyboard (Ctrl, Alt and Win send Control, Alt and Super). The Mac-only
-  features are turned off for these servers.
+  cursor, Latin-1 clipboard text, and a PC keyboard (Ctrl, Alt and Win send Control, Alt and Super). Servers
+  that can push their updates without a request each (TigerVNC) do so, Scale to fit resizes the remote desktop to
+  the window where the server allows it, and View → Display shows one of several screens. The Mac-only features
+  are turned off for these servers.
 - **eVNC Setup** installs eVNC with one double-click and no administrator prompt. **Automatic updates** download
   in the background, install when you quit eVNC (or at once with *Restart Now*) and end with a Windows
   notification that says whether the update worked.
 
 ## Status
 
-**v1.2.1** publishes its downloads, this guide and the changelog in the public repository
-[eVNC-Releases](https://github.com/ericgur/eVNC-Releases), where automatic updates now find them (copies up to
-1.2.0 need one manual install of 1.2.1). Earlier versions: v1.2.0 Tight with JPEG for standard VNC servers and
+**v1.3.0** lets standard VNC servers push their updates (continuous updates, as TigerVNC offers), resizes the
+remote desktop to the window in Scale to fit where the server allows it, and shows one of several screens with
+View → Display. Earlier versions: v1.2.1 published the downloads, this guide and the changelog in the public
+repository [eVNC-Releases](https://github.com/ericgur/eVNC-Releases), where automatic updates find them (copies up
+to 1.2.0 need one manual install of 1.2.1); v1.2.0 Tight with JPEG for standard VNC servers and
 Help → Check for Updates; v1.1.0 standard VNC servers as well as Macs; v1.0.0 decodes Adaptive quality 2.3
 times faster and Full quality about 20% faster, adds evnc-bench, and documents the code; v0.11.0 two
 virtual displays in High Performance, each in its own window; v0.10.0 the Mac's sound in High Performance; v0.9.0

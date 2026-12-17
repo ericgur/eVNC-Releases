@@ -55,7 +55,10 @@ comes from. eVNC speaks Apple's own **RFB 003.889** dialect, as Apple's Screen S
   has a certificate (VeNCrypt X509Vnc, X509Plain or X509None; the certificate is checked like a Mac's identity
   key), Tight with JPEG (View → Adaptive Quality)
   or lossless (Full Quality), ZRLE, zlib, Hextile, CopyRect and Raw, the server's cursor as the native Windows
-  cursor, Latin-1 clipboard text, and a PC keyboard (Ctrl, Alt and Win send Control, Alt and Super). Servers
+  cursor (with transparency where the server has it), the clipboard (UTF-8 text and images with the extended
+  clipboard of TigerVNC, UltraVNC and RealVNC; Latin-1 text elsewhere), and a PC keyboard (Ctrl, Alt and Win send
+  Control, Alt and Super; scan codes where the server takes them, so its own layout decides the characters, with
+  Caps Lock and Num Lock kept in step). Servers
   that can push their updates without a request each (TigerVNC) do so, Scale to fit resizes the remote desktop to
   the window where the server allows it, and View → Display shows one of several screens. The Mac-only features
   are turned off for these servers.
@@ -65,9 +68,11 @@ comes from. eVNC speaks Apple's own **RFB 003.889** dialect, as Apple's Screen S
 
 ## Status
 
-**v1.3.0** lets standard VNC servers push their updates (continuous updates, as TigerVNC offers), resizes the
-remote desktop to the window in Scale to fit where the server allows it, and shows one of several screens with
-View → Display. Earlier versions: v1.2.1 published the downloads, this guide and the changelog in the public
+**v1.5.0** brings the extended clipboard (UTF-8 text and images) to standard VNC servers, sends scan codes to
+servers that take them, keeps Caps Lock and Num Lock in step, and shows cursors with transparency. Earlier
+versions: v1.4.0 encrypted sessions with standard VNC servers (VeNCrypt with TLS); v1.3.0 let standard VNC servers
+push their updates, resized the remote desktop to the window in Scale to fit and showed one of several screens
+with View → Display; v1.2.1 published the downloads, this guide and the changelog in the public
 repository [eVNC-Releases](https://github.com/ericgur/eVNC-Releases), where automatic updates find them (copies up
 to 1.2.0 need one manual install of 1.2.1); v1.2.0 Tight with JPEG for standard VNC servers and
 Help → Check for Updates; v1.1.0 standard VNC servers as well as Macs; v1.0.0 decodes Adaptive quality 2.3

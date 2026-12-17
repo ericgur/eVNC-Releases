@@ -3,6 +3,20 @@
 What each version of eVNC brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/eVNC-Releases/releases) list all versions since the previous release.
 
+## 1.5.0 - 2026-12-17
+
+- **Any text on the clipboard with standard VNC servers** (the extended clipboard of TigerVNC, UltraVNC and
+  RealVNC): UTF-8 instead of Latin-1, so accents beyond Western European, Greek, Cyrillic, Hebrew, Chinese and emoji
+  arrive intact in both directions. **Images** go both ways too where the server takes them. Servers without the
+  extended clipboard get Latin-1 text as before.
+- **The server's keyboard layout decides the characters** on servers that take scan codes (QEMU, TigerVNC,
+  x11vnc, wayvnc): keys go with their position on the keyboard as well as their character, as TigerVNC's own viewer
+  sends them.
+- **Caps Lock and Num Lock stay in step** with servers that report them (QEMU, TigerVNC): the lock keys are sent
+  along, and when the session window gets the keyboard back the server's are set to match Windows'.
+- **Cursors with real transparency** (TigerVNC), instead of the 1-bit mask, and the window title follows a
+  rename of the remote desktop.
+
 ## 1.4.0 - 2026-12-16
 
 - **Encrypted sessions with standard VNC servers (VeNCrypt with TLS)**: a server with a certificate that offers

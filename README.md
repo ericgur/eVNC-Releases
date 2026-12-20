@@ -96,8 +96,8 @@ Each version's changes are in [CHANGELOG.md](CHANGELOG.md).
 - `eVNC-<version>-win-x64.zip`, the portable copy: extract it anywhere and run `eVNC.exe`. It does not update
   itself.
 
-Both include the licenses of eVNC, Qt and the code inside Qt, and FDK-AAC (with where its source is), in
-`LICENSE.txt` and `licenses\`.
+Both include the licenses of eVNC, Qt and the code inside Qt, FDK-AAC (with where its source is) and
+libjpeg-turbo, in `LICENSE.txt` and `licenses\`.
 
 ### Updates
 

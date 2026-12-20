@@ -3,6 +3,15 @@
 What each version of eVNC brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/eVNC-Releases/releases) list all versions since the previous release.
 
+## 1.5.1 - 2026-12-21
+
+- **Smoother video from standard VNC servers that wait for each request** (UltraVNC, for one): eVNC asks for the
+  next update as soon as one starts to arrive, so the server prepares the next frame while eVNC decodes this one.
+  Measured against UltraVNC playing a 60 fps video at 2560x1440: 16 updates a second instead of 13.
+- JPEG pictures from standard servers decode with libjpeg-turbo instead of Windows' decoder, about 10% faster.
+- UltraVNC tip: with **Desktop Duplication** on and its FPS slider (`MaxFPS`) at 60, the same video went from 16 to
+  20-30 updates a second; with screen polling UltraVNC never sends more than 20.
+
 ## 1.5.0 - 2026-12-17
 
 - **Any text on the clipboard with standard VNC servers** (the extended clipboard of TigerVNC, UltraVNC and
